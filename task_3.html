@@ -1,0 +1,2623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="InAmigos Foundation is a non-profit organization creating positive social impact through education, awareness campaigns, community support, women empowerment, and environmental initiatives.">
+  <link rel="icon" type="image/jpeg" href="logo_fav.jpg">
+  <title>InAmigos Foundation | NGO Website</title>
+
+  <style>
+    :root {
+      --blue: #1f7a8c;
+      --blue-dark: #123f4b;
+      --green: #77b255;
+      --green-light: #eef7e8;
+      --blue-light: #e7f4f4;
+      --sun: #f5b84b;
+      --clay: #d96c4a;
+      --cream: #fff8ec;
+      --white: #ffffff;
+      --text: #243b35;
+      --muted: #65776d;
+      --line: #e3dccd;
+      --shadow: 0 16px 34px rgba(73, 59, 37, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background: var(--cream);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 248, 236, 0.95);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 78px;
+    }
+
+    .logo img {
+      width: 178px;
+      height: auto;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 24px;
+      list-style: none;
+      color: #496158;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .nav-links a {
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    .nav-button,
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .nav-button,
+    .button-primary {
+      color: var(--white);
+      background: var(--blue);
+      box-shadow: 0 10px 22px rgba(31, 122, 140, 0.22);
+    }
+
+    .button-secondary {
+      color: var(--blue-dark);
+      background: rgba(255, 248, 236, 0.96);
+      border-color: var(--line);
+    }
+
+    .nav-button:hover,
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(31, 122, 140, 0.18);
+    }
+
+    .hero {
+      --hero-image: url("https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=1800&q=85");
+      position: relative;
+      min-height: 690px;
+      display: grid;
+      align-items: center;
+      color: var(--white);
+      overflow: hidden;
+      background: var(--blue-dark);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--hero-image) center/cover;
+      transform: scale(1.04);
+      animation: heroZoom 10s ease-in-out infinite alternate;
+      transition: opacity 0.6s ease;
+      z-index: 0;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(18, 63, 75, 0.9), rgba(31, 122, 140, 0.66) 52%, rgba(119, 178, 85, 0.18));
+      z-index: 1;
+    }
+
+    .hero.is-changing::before {
+      opacity: 0.2;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: min(720px, 100%);
+      padding: 90px 0 122px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: #fff0c8;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      animation: fadeUp 0.75s ease both;
+    }
+
+    .tag::before {
+      content: "";
+      width: 34px;
+      height: 3px;
+      border-radius: 99px;
+      background: var(--sun);
+    }
+
+    h1 {
+      max-width: 720px;
+      margin-bottom: 22px;
+      font-size: clamp(42px, 6vw, 76px);
+      line-height: 1.02;
+      letter-spacing: 0;
+      animation: fadeUp 0.85s ease 0.12s both;
+    }
+
+    .hero p {
+      max-width: 690px;
+      margin-bottom: 28px;
+      color: #fff8ec;
+      font-size: clamp(17px, 2vw, 20px);
+      animation: fadeUp 0.85s ease 0.24s both;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      animation: fadeUp 0.85s ease 0.36s both;
+    }
+
+    .hero-strip {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 2;
+      color: var(--text);
+      background: rgba(255, 248, 236, 0.95);
+      border-top: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .strip-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .strip-item {
+      padding: 22px 24px;
+      border-right: 1px solid var(--line);
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .strip-item:last-child {
+      border-right: 0;
+    }
+
+    .strip-item strong {
+      display: block;
+      color: var(--blue-dark);
+      font-size: 21px;
+      line-height: 1.2;
+    }
+
+    .strip-item span {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .strip-item:hover {
+      background: var(--green-light);
+      transform: translateY(-4px);
+    }
+
+    section {
+      position: relative;
+      padding: 92px 0;
+    }
+
+    section:not(.hero)::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: min(1120px, calc(100% - 36px));
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(217, 108, 74, 0.22), transparent);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .section-title {
+      max-width: 760px;
+      margin: 0 auto 44px;
+      text-align: center;
+    }
+
+    .section-label {
+      margin-bottom: 10px;
+      color: var(--clay);
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin-bottom: 14px;
+      color: var(--blue-dark);
+      font-size: clamp(32px, 4vw, 48px);
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+
+    .section-title p,
+    .about-text p,
+    .join-box p,
+    .contact-card p {
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      align-items: center;
+      gap: 46px;
+    }
+
+    .about-image {
+      position: relative;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      border-radius: 34px 8px 34px 8px;
+      box-shadow: var(--shadow);
+      transition: transform 0.45s ease, filter 0.45s ease;
+    }
+
+    .about-image:hover img {
+      transform: scale(1.025);
+      filter: saturate(1.08);
+    }
+
+    .about-note {
+      position: absolute;
+      right: -18px;
+      bottom: 24px;
+      width: min(285px, 78%);
+      padding: 20px;
+      border-radius: 8px;
+      border-left: 5px solid var(--green);
+      background: #fffdf6;
+      box-shadow: var(--shadow);
+    }
+
+    .about-note strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--blue-dark);
+    }
+
+    .about-note span {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .about-text p + p {
+      margin-top: 16px;
+    }
+
+    .mission-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .mission-card,
+    .project-card,
+    .testimonial-card,
+    .contact-card {
+      border: 0;
+      border-radius: 24px 8px 24px 8px;
+      background: #fffdf6;
+      box-shadow: 0 10px 24px rgba(73, 59, 37, 0.08);
+    }
+
+    .mission-card {
+      padding: 22px;
+    }
+
+    .mission-card h3,
+    .project-card h3 {
+      margin-bottom: 8px;
+      color: var(--blue-dark);
+      font-size: 20px;
+    }
+
+    .mission-card p,
+    .project-card p,
+    .testimonial-card p {
+      color: var(--muted);
+    }
+
+    .light-section {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(245, 184, 75, 0.14), transparent 28%),
+        linear-gradient(180deg, #f6fbef 0%, var(--cream) 100%);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .project-card {
+      position: relative;
+      padding: 26px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .project-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 24px;
+      right: 24px;
+      height: 4px;
+      border-radius: 0 0 999px 999px;
+      background: linear-gradient(90deg, var(--green), var(--sun));
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(112, 201, 119, 0.75);
+      box-shadow: var(--shadow);
+    }
+
+    .icon {
+      display: inline-grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      margin-bottom: 18px;
+      border-radius: 50%;
+      color: var(--blue);
+      background: var(--blue-light);
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .project-card:nth-child(even) .icon {
+      color: #247b4a;
+      background: var(--green-light);
+    }
+
+    .impact {
+      color: var(--white);
+      background:
+        linear-gradient(90deg, rgba(18, 63, 75, 0.95), rgba(31, 122, 140, 0.84)),
+        url("https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=1600&q=85") center/cover;
+    }
+
+    .impact .section-label,
+    .impact h2,
+    .impact .section-title p {
+      color: var(--white);
+    }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .impact-card {
+      min-height: 150px;
+      padding: 28px 22px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 28px 8px 28px 8px;
+      background: rgba(255, 248, 236, 0.13);
+      backdrop-filter: blur(10px);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .impact-card:hover {
+      transform: translateY(-7px);
+      background: rgba(255, 248, 236, 0.22);
+    }
+
+    .impact-card strong {
+      display: block;
+      margin-bottom: 12px;
+      font-size: 36px;
+      line-height: 1;
+      color: #fff0c8;
+    }
+
+    .impact-card span {
+      color: #fff8ec;
+      font-weight: 700;
+    }
+
+    .impact-list {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+      list-style: none;
+    }
+
+    .impact-list li {
+      padding: 16px;
+      border-radius: 8px;
+      color: #fff8ec;
+      background: rgba(255, 248, 236, 0.1);
+      border: 1px solid rgba(255, 248, 236, 0.2);
+      font-weight: 700;
+    }
+
+    .impact-list strong {
+      display: block;
+      color: var(--white);
+      font-size: 18px;
+    }
+
+    .timeline-wrap {
+      position: relative;
+      display: grid;
+      gap: 20px;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .timeline-wrap::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      border-radius: 999px;
+      background: linear-gradient(var(--green), var(--sun), var(--clay));
+      transform: translateX(-50%);
+    }
+
+    .timeline-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 54px;
+      align-items: center;
+    }
+
+    .timeline-item:nth-child(even) .timeline-card {
+      grid-column: 2;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 50%;
+      width: 18px;
+      height: 18px;
+      border: 4px solid var(--cream);
+      border-radius: 50%;
+      background: var(--clay);
+      box-shadow: 0 0 0 4px rgba(217, 108, 74, 0.14);
+      transform: translateX(-50%);
+    }
+
+    .timeline-card {
+      padding: 24px;
+      border-radius: 26px 8px 26px 8px;
+      background: #fffdf6;
+      box-shadow: 0 10px 24px rgba(73, 59, 37, 0.08);
+    }
+
+    .timeline-year {
+      display: inline-flex;
+      margin-bottom: 10px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      color: var(--blue-dark);
+      background: #fff0c8;
+      font-weight: 900;
+    }
+
+    .timeline-card h3 {
+      color: var(--blue-dark);
+      font-size: 21px;
+      margin-bottom: 8px;
+    }
+
+    .timeline-card p {
+      color: var(--muted);
+    }
+
+    .donate-wrap {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .donate-panel {
+      display: flex;
+      min-height: 480px;
+      padding: 34px;
+      border-radius: 34px 8px 34px 8px;
+      color: var(--white);
+      background:
+        linear-gradient(0deg, rgba(18, 63, 75, 0.88), rgba(31, 122, 140, 0.25)),
+        url("https://images.unsplash.com/photo-1594708767771-a5e9d9355a07?auto=format&fit=crop&w=1100&q=85") center/cover;
+      box-shadow: var(--shadow);
+      align-items: flex-end;
+    }
+
+    .donate-panel h2,
+    .donate-panel .section-label {
+      color: var(--white);
+    }
+
+    .donate-panel p {
+      color: #edf8ff;
+      font-size: 17px;
+    }
+
+    .donate-content {
+      display: grid;
+      gap: 18px;
+    }
+
+    .donate-card {
+      position: relative;
+      padding: 22px;
+      border: 0;
+      border-left: 5px solid var(--sun);
+      border-radius: 8px 24px 8px 24px;
+      background: #fffdf6;
+      box-shadow: 0 10px 24px rgba(73, 59, 37, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .donate-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(112, 201, 119, 0.75);
+      box-shadow: var(--shadow);
+    }
+
+    .donate-card h3 {
+      margin-bottom: 8px;
+      color: var(--blue-dark);
+      font-size: 20px;
+    }
+
+    .donate-card p {
+      color: var(--muted);
+    }
+
+    .trust-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 4px 0;
+      list-style: none;
+    }
+
+    .trust-list li {
+      padding: 12px 14px;
+      border-radius: 999px;
+      color: var(--blue-dark);
+      background: var(--blue-light);
+      font-weight: 800;
+    }
+
+    .donate-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .event-card {
+      overflow: hidden;
+      border: 0;
+      border-radius: 28px 8px 28px 8px;
+      background: #fffdf6;
+      box-shadow: 0 10px 24px rgba(73, 59, 37, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .event-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(112, 201, 119, 0.75);
+      box-shadow: var(--shadow);
+    }
+
+    .event-image {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+      background: var(--blue-light);
+    }
+
+    .event-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .event-card:hover .event-image img {
+      transform: scale(1.05);
+    }
+
+    .event-date {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      display: grid;
+      place-items: center;
+      min-width: 82px;
+      min-height: 76px;
+      padding: 10px;
+      border-radius: 20px 6px 20px 6px;
+      color: var(--blue-dark);
+      background: rgba(255, 248, 236, 0.94);
+      box-shadow: 0 10px 22px rgba(7, 60, 104, 0.18);
+      text-align: center;
+      font-weight: 900;
+    }
+
+    .event-date span {
+      display: block;
+      font-size: 26px;
+      line-height: 1;
+    }
+
+    .event-date small {
+      color: var(--muted);
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    .event-content {
+      padding: 24px;
+    }
+
+    .event-category {
+      display: inline-flex;
+      margin-bottom: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      color: #5b6f2a;
+      background: #fff0c8;
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .event-content h3 {
+      margin-bottom: 10px;
+      color: var(--blue-dark);
+      font-size: 21px;
+      line-height: 1.25;
+    }
+
+    .event-content p {
+      color: var(--muted);
+    }
+
+    .event-details {
+      display: grid;
+      gap: 8px;
+      margin: 18px 0 20px;
+      padding: 14px;
+      border-radius: 16px 6px 16px 6px;
+      background: #f7f4e9;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .event-details strong {
+      color: var(--text);
+    }
+
+    .event-modal-body {
+      display: grid;
+      gap: 18px;
+      padding: 26px 30px 30px;
+    }
+
+    .event-modal-image {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 24px 8px 24px 8px;
+      background: var(--green-light);
+    }
+
+    .event-modal-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .event-modal-meta .meta-item {
+      padding: 12px;
+      border-radius: 18px 6px 18px 6px;
+      color: var(--muted);
+      background: #f7f4e9;
+      border: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    .event-modal-meta .meta-item strong {
+      display: block;
+      color: var(--blue-dark);
+    }
+
+    .event-modal-body p {
+      color: var(--muted);
+    }
+
+    .event-highlights {
+      display: grid;
+      gap: 10px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .event-highlights li {
+      padding: 12px 14px;
+      border-radius: 8px;
+      color: var(--text);
+      background: #fff0c8;
+      font-weight: 700;
+    }
+
+    .join {
+      padding: 70px 0;
+      background:
+        linear-gradient(90deg, rgba(119, 178, 85, 0.18), rgba(245, 184, 75, 0.18)),
+        var(--cream);
+    }
+
+    .join-box {
+      display: grid;
+      grid-template-columns: 1.35fr auto;
+      align-items: center;
+      gap: 28px;
+      padding: 42px;
+      border: 0;
+      border-radius: 36px 8px 36px 8px;
+      background: #fffdf6;
+      box-shadow: 0 12px 30px rgba(73, 59, 37, 0.1);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 1fr;
+      grid-auto-rows: 230px;
+      gap: 16px;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 30px 8px 30px 8px;
+      background: var(--blue-light);
+      box-shadow: 0 10px 24px rgba(73, 59, 37, 0.08);
+    }
+
+    .gallery-item:first-child {
+      grid-row: span 2;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .gallery-label {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      padding: 12px 14px;
+      border-radius: 999px;
+      color: var(--white);
+      background: rgba(18, 63, 75, 0.86);
+      font-weight: 800;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .testimonial-card {
+      padding: 30px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(73, 59, 37, 0.1);
+    }
+
+    .faq-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    .faq-item {
+      border: 0;
+      border-radius: 22px 8px 22px 8px;
+      background: #fffdf6;
+      box-shadow: 0 10px 24px rgba(73, 59, 37, 0.08);
+      overflow: hidden;
+    }
+
+    .faq-item.is-open {
+      background: #fffaf0;
+    }
+
+    .faq-question {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 20px 22px;
+      border: 0;
+      color: var(--blue-dark);
+      background: transparent;
+      font: inherit;
+      font-size: 18px;
+      font-weight: 850;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .faq-question span {
+      flex: 1;
+    }
+
+    .faq-icon {
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      width: 30px;
+      height: 30px;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      color: var(--blue);
+      background: var(--green-light);
+      font-weight: 900;
+      line-height: 1;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.28s ease;
+    }
+
+    .faq-answer p {
+      padding: 0 22px 20px;
+      color: var(--muted);
+    }
+
+    .faq-item.is-open .faq-icon {
+      color: #247b4a;
+      background: var(--green-light);
+    }
+
+    .quote {
+      color: var(--clay);
+      font-size: 46px;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .person {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      color: var(--white);
+      background: var(--clay);
+      font-weight: 900;
+    }
+
+    .person strong {
+      display: block;
+      color: var(--blue-dark);
+    }
+
+    .person span {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .contact-card {
+      padding: 34px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 16px;
+      margin-top: 26px;
+      list-style: none;
+    }
+
+    .contact-list li {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 14px;
+      align-items: center;
+      color: var(--muted);
+    }
+
+    .contact-list .icon {
+      width: 44px;
+      height: 44px;
+      margin: 0;
+      font-size: 13px;
+    }
+
+    .contact-list strong {
+      display: block;
+      color: var(--text);
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .social-links a {
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--blue);
+      background: #fffdf6;
+      font-weight: 800;
+    }
+
+    .contact-image {
+      min-height: 420px;
+      display: flex;
+      align-items: flex-end;
+      padding: 28px;
+      border-radius: 34px 8px 34px 8px;
+      overflow: hidden;
+      color: var(--white);
+      background:
+        linear-gradient(0deg, rgba(18, 63, 75, 0.82), rgba(31, 122, 140, 0.16)),
+        url("https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?auto=format&fit=crop&w=1300&q=85") center/cover;
+    }
+
+    .contact-image h3 {
+      max-width: 520px;
+      font-size: 28px;
+      line-height: 1.2;
+    }
+
+    .footer {
+      padding: 46px 0 28px;
+      color: #d7e7f2;
+      background: #123f4b;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      background: rgba(7, 38, 64, 0.68);
+    }
+
+    .quick-contact {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      display: grid;
+      gap: 10px;
+      width: min(250px, calc(100% - 40px));
+      padding: 14px;
+      border-radius: 24px 8px 24px 8px;
+      color: var(--text);
+      background: rgba(255, 253, 246, 0.88);
+      box-shadow: 0 18px 40px rgba(73, 59, 37, 0.18);
+      border: 1px solid rgba(227, 220, 205, 0.8);
+      backdrop-filter: blur(14px);
+      opacity: 0.88;
+      transition: opacity 0.25s ease, transform 0.25s ease, width 0.25s ease, padding 0.25s ease;
+    }
+
+    .quick-contact:hover,
+    .quick-contact:focus-within {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+
+    .quick-contact strong {
+      color: var(--blue-dark);
+      font-size: 15px;
+      line-height: 1.2;
+    }
+
+    .quick-contact::before {
+      content: "Connect";
+      display: none;
+      place-items: center;
+      min-height: 42px;
+      border-radius: 999px;
+      color: var(--white);
+      background: var(--blue);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .quick-contact.is-collapsed {
+      width: 112px;
+      padding: 10px;
+      opacity: 0.46;
+      transform: translateY(8px);
+    }
+
+    .quick-contact.is-collapsed::before {
+      display: grid;
+    }
+
+    .quick-contact.is-collapsed > strong,
+    .quick-contact.is-collapsed > span:not(.copy-status),
+    .quick-contact.is-collapsed .quick-actions,
+    .quick-contact.is-collapsed .copy-status {
+      display: none;
+    }
+
+    .quick-contact.is-collapsed:hover,
+    .quick-contact.is-collapsed:focus-within {
+      width: min(250px, calc(100% - 40px));
+      padding: 14px;
+      opacity: 0.96;
+      transform: translateY(-2px);
+    }
+
+    .quick-contact.is-collapsed:hover::before,
+    .quick-contact.is-collapsed:focus-within::before {
+      display: none;
+    }
+
+    .quick-contact.is-collapsed:hover > strong,
+    .quick-contact.is-collapsed:hover > span:not(.copy-status),
+    .quick-contact.is-collapsed:hover .quick-actions,
+    .quick-contact.is-collapsed:focus-within > strong,
+    .quick-contact.is-collapsed:focus-within > span:not(.copy-status),
+    .quick-contact.is-collapsed:focus-within .quick-actions {
+      display: grid;
+    }
+
+    .quick-contact span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .quick-actions a,
+    .quick-actions button {
+      display: grid;
+      place-items: center;
+      min-height: 42px;
+      border: 0;
+      border-radius: 999px;
+      color: var(--white);
+      background: var(--blue);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 850;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .quick-actions button:nth-child(2) {
+      background: var(--green);
+    }
+
+    .quick-actions button:nth-child(3) {
+      background: var(--clay);
+    }
+
+    .quick-actions button:nth-child(4) {
+      background: var(--sun);
+      color: var(--blue-dark);
+    }
+
+    .quick-actions a:hover,
+    .quick-actions button:hover {
+      transform: translateY(-2px);
+    }
+
+    .copy-status {
+      display: none;
+      padding: 8px 10px;
+      border-radius: 999px;
+      color: #247b4a;
+      background: var(--green-light);
+      font-size: 12px;
+      font-weight: 850;
+      text-align: center;
+    }
+
+    .copy-status.is-visible {
+      display: block;
+    }
+
+    .modal.is-open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: min(720px, 100%);
+      max-height: min(92vh, 820px);
+      overflow-y: auto;
+      border-radius: 30px 8px 30px 8px;
+      background: #fffdf6;
+      box-shadow: 0 28px 80px rgba(5, 35, 58, 0.34);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 28px 30px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .modal-header h2 {
+      margin-bottom: 8px;
+      font-size: 30px;
+    }
+
+    .modal-header p {
+      color: var(--muted);
+    }
+
+    .modal-close {
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--blue-dark);
+      background: #fff8ec;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .volunteer-form {
+      display: grid;
+      gap: 18px;
+      padding: 26px 30px 30px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .form-field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .form-field label {
+      color: var(--blue-dark);
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 18px 6px 18px 6px;
+      color: var(--text);
+      background: #fffaf0;
+      font: inherit;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-field textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(31, 122, 140, 0.13);
+    }
+
+    .form-note {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .form-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+
+    .form-status {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 18px 6px 18px 6px;
+      color: #1f6b3a;
+      background: var(--green-light);
+      font-weight: 800;
+    }
+
+    .form-status.is-visible {
+      display: block;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .project-card.reveal,
+    .event-card.reveal,
+    .impact-card.reveal,
+    .gallery-item.reveal,
+    .testimonial-card.reveal,
+    .faq-item.reveal,
+    .mission-card.reveal,
+    .strip-item.reveal {
+      transition: opacity 0.7s ease, transform 0.7s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .project-card.reveal.is-visible:hover {
+      transform: translateY(-8px);
+    }
+
+    .event-card.reveal.is-visible:hover {
+      transform: translateY(-8px);
+    }
+
+    .impact-card.reveal.is-visible:hover,
+    .testimonial-card.reveal.is-visible:hover {
+      transform: translateY(-7px);
+    }
+
+    .gallery-item.reveal.is-visible:hover img {
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes heroZoom {
+      from {
+        transform: scale(1.02);
+      }
+      to {
+        transform: scale(1.09);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 34px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .footer img {
+      width: 170px;
+      margin-bottom: 14px;
+      padding: 8px;
+      border-radius: 8px;
+      background: #fffdf6;
+    }
+
+    .footer h3 {
+      margin-bottom: 14px;
+      color: var(--white);
+      font-size: 18px;
+    }
+
+    .footer p,
+    .footer a {
+      color: #d7e7f2;
+    }
+
+    .footer-links {
+      display: grid;
+      gap: 10px;
+      list-style: none;
+    }
+
+    .copyright {
+      padding-top: 22px;
+      color: #b8cfdd;
+      font-size: 15px;
+      text-align: center;
+    }
+
+    @media (max-width: 980px) {
+      .navbar {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 14px 0;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 12px 18px;
+      }
+
+      .hero {
+        min-height: 760px;
+      }
+
+      .strip-grid,
+      .impact-grid,
+      .impact-list,
+      .projects-grid,
+      .events-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .timeline-wrap::before {
+        left: 10px;
+      }
+
+      .timeline-item,
+      .timeline-item:nth-child(even) .timeline-card {
+        grid-template-columns: 1fr;
+        grid-column: auto;
+      }
+
+      .timeline-item {
+        padding-left: 34px;
+        gap: 0;
+      }
+
+      .timeline-dot {
+        left: 10px;
+      }
+
+      .about-grid,
+      .contact-grid,
+      .donate-wrap,
+      .join-box {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        width: min(100% - 28px, 1120px);
+      }
+
+      .logo img {
+        width: 150px;
+      }
+
+      .nav-links {
+        font-size: 14px;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-content {
+        padding: 72px 0 36px;
+      }
+
+      .hero-strip {
+        position: static;
+      }
+
+      .strip-grid,
+      .projects-grid,
+      .events-grid,
+      .impact-grid,
+      .impact-list,
+      .mission-grid,
+      .trust-list,
+      .gallery-grid,
+      .testimonials-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .strip-item {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      section {
+        padding: 68px 0;
+      }
+
+      .about-image img {
+        height: 360px;
+      }
+
+      .about-note {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        width: 100%;
+        margin-top: 14px;
+      }
+
+      .join-box,
+      .contact-card {
+        padding: 26px;
+      }
+
+      .gallery-grid {
+        grid-auto-rows: 240px;
+      }
+
+      .gallery-item:first-child {
+        grid-row: auto;
+      }
+
+      .contact-list li {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-header,
+      .volunteer-form,
+      .event-modal-body {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .event-modal-meta {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .form-actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .form-actions .button {
+        width: 100%;
+      }
+
+      .quick-contact {
+        right: 14px;
+        bottom: 14px;
+        width: calc(100% - 28px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <nav class="container navbar" aria-label="Main navigation">
+      <a class="logo" href="#home" aria-label="InAmigos Foundation home">
+        <img src="logo.jpeg" alt="InAmigos Foundation logo">
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#impact">Impact</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#donate">Donate</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a class="nav-button js-open-join" href="#volunteer-form">Join Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <span class="tag">InAmigos Foundation</span>
+        <h1>Together We Can Build a Better Community</h1>
+        <p>InAmigos Foundation is a non-profit organization focused on creating positive social impact through education, awareness campaigns, community support, women empowerment, and environmental initiatives.</p>
+        <p>Our mission is to encourage meaningful change by connecting volunteers, students, and communities through social service activities and awareness programs.</p>
+        <div class="hero-buttons">
+          <a class="button button-primary js-open-join" href="#volunteer-form">Join Us</a>
+          <a class="button button-secondary js-open-join" href="#volunteer-form">Become a Volunteer</a>
+        </div>
+      </div>
+
+      <div class="hero-strip">
+        <div class="container strip-grid">
+          <div class="strip-item">
+            <strong>Education</strong>
+            <span>Learning support and awareness programs</span>
+          </div>
+          <div class="strip-item">
+            <strong>Women</strong>
+            <span>Confidence, skills, and participation</span>
+          </div>
+          <div class="strip-item">
+            <strong>Environment</strong>
+            <span>Plantation and awareness campaigns</span>
+          </div>
+          <div class="strip-item">
+            <strong>Community</strong>
+            <span>Volunteer-driven support activities</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-image">
+          <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=1100&q=85" alt="Volunteers supporting a community initiative">
+          <div class="about-note">
+            <strong>Small collective efforts create long-term change.</strong>
+            <span>We encourage youth participation and community involvement through campaigns, internships, and social activities.</span>
+          </div>
+        </div>
+
+        <div class="about-text">
+          <p class="section-label">About InAmigos Foundation</p>
+          <h2>A Section 8 non-profit founded to create lasting social impact.</h2>
+          <p>InAmigos Foundation was founded on September 23, 2020, by Mr. Govind Shukla, Founder & CEO. Based in Chhattisgarh and working across India, the foundation addresses critical social issues through dedicated professionals, volunteers, campaigns, internships, and community initiatives.</p>
+          <p>The foundation is Section 8 registered and holds 80G, 12A, CSR-1, NITI Aayog, and IAF ISO 9001:2015 recognitions, reflecting its commitment to transparency, accountability, and high-quality social impact work.</p>
+
+          <div class="mission-grid">
+            <div class="mission-card">
+              <h3>Mission</h3>
+              <p>Encourage meaningful change by connecting volunteers, students, and communities through social service activities and awareness programs.</p>
+            </div>
+            <div class="mission-card">
+              <h3>Vision</h3>
+              <p>Build a supportive, responsible society where people learn, contribute, and grow through collective action.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="light-section" id="projects">
+      <div class="container">
+        <div class="section-title">
+          <p class="section-label">Our Activities & Initiatives</p>
+          <h2>Official projects that create practical social impact.</h2>
+          <p>InAmigos Foundation works through focused initiatives for education, food and clothing support, women empowerment, animal welfare, environment, employability, and skill development.</p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <span class="icon" aria-hidden="true">BS</span>
+            <h3>Project BACHPANSHALA</h3>
+            <p>Bridging educational gaps for underprivileged children through digital literacy, life skills, and school education support.</p>
+          </article>
+          <article class="project-card">
+            <span class="icon" aria-hidden="true">UD</span>
+            <h3>Project UDAAN</h3>
+            <p>Empowering women through self-help group collaboration, skill development, financial independence, and menstrual hygiene awareness.</p>
+          </article>
+          <article class="project-card">
+            <span class="icon" aria-hidden="true">PR</span>
+            <h3>Project PRAKRITI</h3>
+            <p>Promoting environmental conservation, sustainability, plantation drives, and eco-friendly agriculture.</p>
+          </article>
+          <article class="project-card">
+            <span class="icon" aria-hidden="true">SE</span>
+            <h3>Project SEVA</h3>
+            <p>Providing food, clothing, and essential support to underprivileged communities through service-driven action.</p>
+          </article>
+          <article class="project-card">
+            <span class="icon" aria-hidden="true">JV</span>
+            <h3>Project JEEV</h3>
+            <p>Supporting animal welfare through rescue, protection, feeding, and volunteer-led care for stray animals.</p>
+          </article>
+          <article class="project-card">
+            <span class="icon" aria-hidden="true">VK</span>
+            <h3>Project VIKAS</h3>
+            <p>Enhancing employability through internships and skill development in data operations, finance, research, content writing, digital marketing, and social work.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="impact" id="impact">
+      <div class="container">
+        <div class="section-title">
+          <p class="section-label">Our Impact</p>
+          <h2>Measurable change through active community participation.</h2>
+          <p>Official impact highlights from InAmigos Foundation show strong reach across volunteers, states, causes, beneficiaries, meals, plantation, animal welfare, and internships.</p>
+        </div>
+
+        <div class="impact-grid">
+          <div class="impact-card">
+            <strong>200+</strong>
+            <span>Volunteers Connected</span>
+          </div>
+          <div class="impact-card">
+            <strong>28</strong>
+            <span>States Reached</span>
+          </div>
+          <div class="impact-card">
+            <strong>6</strong>
+            <span>Official Causes</span>
+          </div>
+          <div class="impact-card">
+            <strong>50,000+</strong>
+            <span>Beneficiaries Supported</span>
+          </div>
+        </div>
+
+        <ul class="impact-list">
+          <li><strong>50,000+ Meals</strong>and clothing distributed through Project SEVA</li>
+          <li><strong>20,000+ Saplings</strong>planted through Project PRAKRITI</li>
+          <li><strong>30,000+ Interns</strong>trained through Project VIKAS</li>
+          <li><strong>50+ Animals Daily</strong>fed through Project JEEV volunteers</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="light-section" id="journey">
+      <div class="container">
+        <div class="section-title">
+          <p class="section-label">Our Journey</p>
+          <h2>A growing movement of service, learning, and community action.</h2>
+          <p>From its foundation in 2020 to national-level impact, InAmigos Foundation continues to build practical change through people-powered initiatives.</p>
+        </div>
+
+        <div class="timeline-wrap">
+          <div class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <article class="timeline-card">
+              <span class="timeline-year">2020</span>
+              <h3>Foundation Started</h3>
+              <p>InAmigos Foundation was founded on September 23, 2020, by Mr. Govind Shukla with a mission to serve communities through youth participation and social action.</p>
+            </article>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <article class="timeline-card">
+              <span class="timeline-year">Trust</span>
+              <h3>Registered & Recognized</h3>
+              <p>The foundation strengthened its credibility with Section 8 registration, 80G, 12A, CSR-1, NITI Aayog recognition, and IAF ISO 9001:2015 certification.</p>
+            </article>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <article class="timeline-card">
+              <span class="timeline-year">6 Causes</span>
+              <h3>Focused Projects Expanded</h3>
+              <p>Projects SEVA, BACHPANSHALA, UDAAN, PRAKRITI, JEEV, and VIKAS now cover food support, education, women empowerment, environment, animal welfare, and skill development.</p>
+            </article>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <article class="timeline-card">
+              <span class="timeline-year">Today</span>
+              <h3>Pan-India Community Impact</h3>
+              <p>With 200+ volunteers, 28 states reached, 50,000+ beneficiaries, 20,000+ saplings, and 30,000+ interns trained, the movement continues to grow.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="donate">
+      <div class="container donate-wrap">
+        <div class="donate-panel">
+          <div>
+            <p class="section-label">Donate Us</p>
+            <h2>Make a difference with your donation today.</h2>
+            <p>Your support helps InAmigos Foundation expand education support, food and clothing distribution, women empowerment, environmental conservation, animal welfare, and skill development initiatives across communities.</p>
+          </div>
+        </div>
+
+        <div class="donate-content">
+          <div class="donate-card">
+            <h3>Why Your Support Matters</h3>
+            <p>Every contribution strengthens essential causes such as Project SEVA, Project BACHPANSHALA, Project UDAAN, Project PRAKRITI, Project JEEV, and Project VIKAS.</p>
+          </div>
+
+          <div class="donate-card">
+            <h3>Trusted & Transparent</h3>
+            <ul class="trust-list">
+              <li>Section 8 Registered</li>
+              <li>80G & 12A Certified</li>
+              <li>CSR-1 Registered</li>
+              <li>NITI Aayog Registered</li>
+              <li>IAF ISO 9001:2015</li>
+              <li>Tax Benefits for Donors</li>
+            </ul>
+          </div>
+
+          <div class="donate-card">
+            <h3>Support the Cause</h3>
+            <p>Donation is the only action that opens an external trusted payment page. All other website information remains available inside this page.</p>
+            <div class="donate-actions">
+              <a class="button button-primary" href="https://rzp.io/l/kWQ87HP" target="_blank" rel="noopener noreferrer">Donate Now</a>
+              <a class="button button-secondary js-open-join" href="#volunteer-form">Volunteer Instead</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="light-section" id="events">
+      <div class="container">
+        <div class="section-title">
+          <p class="section-label">Events</p>
+          <h2>Latest events from InAmigos Foundation.</h2>
+          <p>Awareness programs and community activities copied from the official InAmigos Foundation events page and presented in this website style.</p>
+        </div>
+
+        <div class="events-grid">
+          <article class="event-card">
+            <div class="event-image">
+              <img src="https://inamigosfoundation.org.in/public/storage/events/1738238109.jpg" alt="World Water Day 2025">
+              <div class="event-date">
+                <span>22</span>
+                <small>Mar 2025</small>
+              </div>
+            </div>
+            <div class="event-content">
+              <span class="event-category">Community</span>
+              <h3>World Water Day 2025</h3>
+              <p>This event highlights the importance of water conservation and collective action to ensure clean water for all.</p>
+              <div class="event-details">
+                <span><strong>Start:</strong> 22 Mar 2025, 06:00 pm</span>
+                <span><strong>End:</strong> 23 Mar 2025, 12:00 am</span>
+                <span><strong>Location:</strong> Online</span>
+              </div>
+              <button class="button button-secondary js-open-event" type="button" data-event="water">Read More</button>
+            </div>
+          </article>
+
+          <article class="event-card">
+            <div class="event-image">
+              <img src="https://inamigosfoundation.org.in/public/storage/events/1738135259.jpeg" alt="International Day of Happiness 2025">
+              <div class="event-date">
+                <span>20</span>
+                <small>Mar 2025</small>
+              </div>
+            </div>
+            <div class="event-content">
+              <span class="event-category">Community</span>
+              <h3>International Day of Happiness 2025</h3>
+              <p>Join us in spreading joy, positivity, and well-being through engaging activities and inspiring discussions.</p>
+              <div class="event-details">
+                <span><strong>Start:</strong> 20 Mar 2025, 06:00 pm</span>
+                <span><strong>End:</strong> 21 Mar 2025, 12:00 am</span>
+                <span><strong>Location:</strong> Online</span>
+              </div>
+              <button class="button button-secondary js-open-event" type="button" data-event="happiness">Read More</button>
+            </div>
+          </article>
+
+          <article class="event-card">
+            <div class="event-image">
+              <img src="https://inamigosfoundation.org.in/public/storage/events/1738134836.jpeg" alt="International Day of Women and Girls in Science 2025">
+              <div class="event-date">
+                <span>11</span>
+                <small>Feb 2025</small>
+              </div>
+            </div>
+            <div class="event-content">
+              <span class="event-category">Education</span>
+              <h3>International Day of Women and Girls in Science 2025</h3>
+              <p>Join us on February 11, 2025, to celebrate the International Day of Women and Girls in Science.</p>
+              <div class="event-details">
+                <span><strong>Start:</strong> 11 Feb 2025, 12:30 pm</span>
+                <span><strong>End:</strong> 12 Feb 2025, 12:00 am</span>
+                <span><strong>Location:</strong> Rohtak, Haryana</span>
+              </div>
+              <button class="button button-secondary js-open-event" type="button" data-event="science">Read More</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="join" id="join">
+      <div class="container join-box">
+        <div>
+          <p class="section-label">Become a Part of the Change</p>
+          <h2>Every contribution matters.</h2>
+          <p>Whether through volunteering, spreading awareness, or participating in community activities, your support can help create meaningful social impact. Join us in building a more supportive and responsible society.</p>
+        </div>
+        <a class="button button-primary js-open-join" href="#volunteer-form">Start Volunteering</a>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="container">
+        <div class="section-title">
+          <p class="section-label">Gallery & Activities</p>
+          <h2>Campaign photos, volunteering events, and activity moments.</h2>
+          <p>A glimpse of education support, environmental awareness, community service, food distribution, and volunteer engagement.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-item">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/69/Classroom_in_India.jpg" alt="Classroom in India with students">
+            <figcaption class="gallery-label">Education Support</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/7/79/REAL_women_self_help_group.jpg" alt="Indian women self help group meeting">
+            <figcaption class="gallery-label">Women Empowerment</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Tree_Plantation_Drive.jpg" alt="Tree plantation drive by volunteers in India">
+            <figcaption class="gallery-label">Environmental Campaign</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/9/93/Food_distribution.png" alt="Food distribution campaign in India">
+            <figcaption class="gallery-label">Food Distribution</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/9/98/Women_at_a_SHG_Meeting.jpg" alt="Indian community group meeting">
+            <figcaption class="gallery-label">Volunteer Activities</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="light-section" id="testimonials">
+      <div class="container">
+        <div class="section-title">
+          <p class="section-label">Testimonials</p>
+          <h2>Voices from volunteers and students.</h2>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card">
+            <div class="quote" aria-hidden="true">"</div>
+            <p>Participating in the foundation activities helped me understand the importance of teamwork and social responsibility.</p>
+            <div class="person">
+              <span class="avatar">V</span>
+              <div>
+                <strong>Volunteer</strong>
+                <span>Foundation Activity Participant</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="quote" aria-hidden="true">"</div>
+            <p>The internship experience gave me practical exposure and improved my communication and organizational skills.</p>
+            <div class="person">
+              <span class="avatar">S</span>
+              <div>
+                <strong>Student Intern</strong>
+                <span>Internship & Skill Development</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-title">
+          <p class="section-label">FAQ</p>
+          <h2>Common questions before you join, donate, or collaborate.</h2>
+          <p>Quick answers based on the official information shared by InAmigos Foundation.</p>
+        </div>
+
+        <div class="faq-wrap">
+          <article class="faq-item is-open">
+            <button class="faq-question" type="button" aria-expanded="true">
+              <span>How can I volunteer with InAmigos Foundation?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Click any Join Us or Volunteer button on this page and fill the volunteer form. You can choose your area of interest, availability, location, and write how you would like to support the NGO.</p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>Can donors get tax benefits?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes. The foundation mentions 80G and 12A certifications, which support transparency, accountability, and tax-exempt benefits for eligible donors.</p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>Can companies collaborate through CSR?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes. InAmigos Foundation is CSR-1 registered, which allows it to collaborate with corporate partners for Corporate Social Responsibility initiatives.</p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>Are internships and skill development opportunities available?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes. Project VIKAS focuses on employability, internships, and skill development in areas such as data operations, finance, research, content writing, digital marketing, and social work.</p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>What are the main project areas?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>The main initiatives include Project SEVA, BACHPANSHALA, JEEV, UDAAN, PRAKRITI, and VIKAS, covering food and clothing support, education, animal welfare, women empowerment, environment, internships, and skill development.</p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>How can I contact the foundation?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>You can email inamigosfoundation@gmail.com, call +91 626 730 9902, or visit/contact the foundation at Ward No. 5, Gram Post, Sipat Ujwal Nagar, Bilaspur, Chhattisgarh - 495555.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container contact-grid">
+        <div class="contact-card">
+          <p class="section-label">Contact Us</p>
+          <h2>Connect with InAmigos Foundation.</h2>
+          <p>Reach out for volunteering, internships, collaborations, awareness campaigns, or community support initiatives.</p>
+
+          <ul class="contact-list">
+            <li>
+              <span class="icon" aria-hidden="true">EM</span>
+              <span><strong>Email</strong><a href="mailto:inamigosfoundation@gmail.com">inamigosfoundation@gmail.com</a></span>
+            </li>
+            <li>
+              <span class="icon" aria-hidden="true">PH</span>
+              <span><strong>Phone</strong><a href="tel:+916267309902">+91 626 730 9902</a></span>
+            </li>
+            <li>
+              <span class="icon" aria-hidden="true">WB</span>
+              <span><strong>Website</strong>www.inamigosfoundation.org.in</span>
+            </li>
+            <li>
+              <span class="icon" aria-hidden="true">IN</span>
+              <span><strong>Location</strong>Ward No. 5, Gram Post, Sipat Ujwal Nagar, Bilaspur, Chhattisgarh - 495555</span>
+            </li>
+          </ul>
+
+          <div class="social-links" aria-label="Social media links">
+            <a href="https://instagram.com/inamigos?utm_medium=copy_link" target="_blank" rel="noopener noreferrer" aria-label="Follow InAmigos Foundation on Instagram">Instagram</a>
+            <a href="https://www.linkedin.com/company/inamigos-foundation" target="_blank" rel="noopener noreferrer" aria-label="Follow InAmigos Foundation on LinkedIn">LinkedIn</a>
+            <a href="https://www.facebook.com/109800320841732/posts/289306342891128/" target="_blank" rel="noopener noreferrer" aria-label="Follow InAmigos Foundation on Facebook">Facebook</a>
+            <a href="https://youtube.com/@inamigosfoundation?feature=shared" target="_blank" rel="noopener noreferrer" aria-label="Subscribe to InAmigos Foundation on YouTube">YouTube</a>
+          </div>
+        </div>
+
+        <div class="contact-image">
+          <h3>Follow us on Instagram, LinkedIn, Facebook, and YouTube for updates and awareness campaigns.</h3>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img src="logo.jpeg" alt="InAmigos Foundation logo">
+          <p>Creating positive social impact through education, awareness campaigns, community support, women empowerment, and environmental initiatives.</p>
+          <p>Ward No. 5, Gram Post, Sipat Ujwal Nagar, Bilaspur, Chhattisgarh - 495555</p>
+          <p><a href="mailto:inamigosfoundation@gmail.com">inamigosfoundation@gmail.com</a> | <a href="tel:+916267309902">+91 626 730 9902</a></p>
+        </div>
+        <div>
+          <h3>Quick Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#projects">Services / Projects</a></li>
+            <li><a href="#impact">Social Impact</a></li>
+            <li><a href="#journey">Journey</a></li>
+            <li><a href="#donate">Donate</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Get Involved</h3>
+          <ul class="footer-links">
+            <li><a class="js-open-join" href="#volunteer-form">Volunteer / Join Us</a></li>
+            <li><a href="#projects">Internship Opportunities</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="copyright">Copyright &copy; 2026 InAmigos Foundation. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <aside class="quick-contact" aria-label="Quick contact">
+    <strong>Need to connect?</strong>
+    <span>Message, copy contact details, or join InAmigos Foundation.</span>
+    <div class="quick-actions">
+      <a href="https://wa.me/916267309902" target="_blank" rel="noopener noreferrer" aria-label="Message InAmigos Foundation on WhatsApp">WhatsApp</a>
+      <button class="js-copy-contact" type="button" data-copy="+91 626 730 9902" data-label="Phone copied">Copy Phone</button>
+      <button class="js-copy-contact" type="button" data-copy="inamigosfoundation@gmail.com" data-label="Email copied">Copy Email</button>
+      <button class="js-open-join" type="button">Join</button>
+    </div>
+    <span class="copy-status" id="copyStatus">Copied</span>
+  </aside>
+
+  <div class="modal" id="volunteer-form" role="dialog" aria-modal="true" aria-labelledby="volunteer-title" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <p class="section-label">Volunteer Form</p>
+          <h2 id="volunteer-title">Join InAmigos Foundation</h2>
+          <p>Share your contact details and tell us how you would like to offer your time, skills, or support to the NGO.</p>
+        </div>
+        <button class="modal-close js-close-join" type="button" aria-label="Close volunteer form">&times;</button>
+      </div>
+
+      <form class="volunteer-form" id="joinForm">
+        <div class="form-row">
+          <div class="form-field">
+            <label for="fullName">Full Name *</label>
+            <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+          </div>
+          <div class="form-field">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+          </div>
+          <div class="form-field">
+            <label for="city">City / Location *</label>
+            <input type="text" id="city" name="city" placeholder="Your city" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="interest">Area of Interest *</label>
+            <select id="interest" name="interest" required>
+              <option value="">Select how you want to help</option>
+              <option>Education Support</option>
+              <option>Women Empowerment</option>
+              <option>Environment Awareness</option>
+              <option>Food Distribution</option>
+              <option>Community Support</option>
+              <option>Internship & Skill Development</option>
+              <option>General Volunteering</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="availability">Availability *</label>
+            <select id="availability" name="availability" required>
+              <option value="">Select availability</option>
+              <option>Weekdays</option>
+              <option>Weekends</option>
+              <option>Both weekdays and weekends</option>
+              <option>Only for specific campaigns</option>
+              <option>Online volunteering</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="message">Message to the NGO *</label>
+          <textarea id="message" name="message" placeholder="Tell us what you can offer, why you want to join, and how you would like to support InAmigos Foundation." required></textarea>
+        </div>
+
+        <p class="form-note">Fields marked with * are required. Submitting opens an email draft addressed to InAmigos Foundation.</p>
+        <p class="form-status" id="formStatus">Thank you for joining. Your email draft has been prepared for InAmigos Foundation.</p>
+
+        <div class="form-actions">
+          <button class="button button-secondary js-close-join" type="button">Cancel</button>
+          <button class="button button-primary" type="submit">Submit Volunteer Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="event-modal" role="dialog" aria-modal="true" aria-labelledby="event-modal-title" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <p class="section-label" id="event-modal-category">Event Details</p>
+          <h2 id="event-modal-title">Event Title</h2>
+          <p id="event-modal-summary">Event summary</p>
+        </div>
+        <button class="modal-close js-close-event" type="button" aria-label="Close event details">&times;</button>
+      </div>
+
+      <div class="event-modal-body">
+        <img class="event-modal-image" id="event-modal-image" src="" alt="">
+        <div class="event-modal-meta">
+          <div class="meta-item"><strong>Start</strong><span id="event-modal-start"></span></div>
+          <div class="meta-item"><strong>End</strong><span id="event-modal-end"></span></div>
+          <div class="meta-item"><strong>Location</strong><span id="event-modal-location"></span></div>
+        </div>
+        <p id="event-modal-description"></p>
+        <ul class="event-highlights" id="event-modal-highlights"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const hero = document.querySelector(".hero");
+    const heroImages = [
+      "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1800&q=85",
+      "https://images.unsplash.com/photo-1594708767771-a5e9d9355a07?auto=format&fit=crop&w=1800&q=85",
+      "https://images.unsplash.com/photo-1542810634-71277d95dcbb?auto=format&fit=crop&w=1800&q=85"
+    ];
+    let heroIndex = -1;
+
+    setInterval(() => {
+      heroIndex = (heroIndex + 1) % heroImages.length;
+      hero.classList.add("is-changing");
+
+      setTimeout(() => {
+        hero.style.setProperty("--hero-image", `url("${heroImages[heroIndex]}")`);
+        hero.classList.remove("is-changing");
+      }, 450);
+    }, 5200);
+
+    const animatedElements = document.querySelectorAll(
+      ".section-title, .about-image, .about-text, .mission-card, .project-card, .event-card, .impact-card, .timeline-card, .join-box, .gallery-item, .testimonial-card, .faq-item, .contact-card, .contact-image, .strip-item"
+    );
+
+    animatedElements.forEach((element, index) => {
+      element.classList.add("reveal");
+      element.style.transitionDelay = `${Math.min(index % 6, 5) * 80}ms`;
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.16 });
+
+    animatedElements.forEach((element) => revealObserver.observe(element));
+
+    const joinModal = document.getElementById("volunteer-form");
+    const joinForm = document.getElementById("joinForm");
+    const formStatus = document.getElementById("formStatus");
+    const openButtons = document.querySelectorAll(".js-open-join");
+    const closeButtons = document.querySelectorAll(".js-close-join");
+    const eventModal = document.getElementById("event-modal");
+    const eventButtons = document.querySelectorAll(".js-open-event");
+    const eventCloseButtons = document.querySelectorAll(".js-close-event");
+    const faqItems = document.querySelectorAll(".faq-item");
+    const copyButtons = document.querySelectorAll(".js-copy-contact");
+    const copyStatus = document.getElementById("copyStatus");
+    const quickContact = document.querySelector(".quick-contact");
+    const eventData = {
+      water: {
+        category: "Community",
+        title: "World Water Day 2025",
+        summary: "A community awareness event focused on water conservation and responsible water use.",
+        image: "https://inamigosfoundation.org.in/public/storage/events/1738238109.jpg",
+        imageAlt: "World Water Day 2025",
+        start: "22 Mar 2025, 06:00 pm",
+        end: "23 Mar 2025, 12:00 am",
+        location: "Online",
+        description: "World Water Day 2025 explains why clean water, conservation, and pollution awareness matter for every community. The event encourages people to understand water scarcity, reduce wastage, and take small practical steps toward a water-secure future.",
+        highlights: [
+          "Awareness sessions on water conservation and sustainability",
+          "Talks about water challenges and practical solutions",
+          "Guidance on rainwater harvesting and water-efficient habits",
+          "Community action for clean water and responsible usage"
+        ]
+      },
+      happiness: {
+        category: "Community",
+        title: "International Day of Happiness 2025",
+        summary: "A positivity and well-being event built around kindness, mental health, and community connection.",
+        image: "https://inamigosfoundation.org.in/public/storage/events/1738135259.jpeg",
+        imageAlt: "International Day of Happiness 2025",
+        start: "20 Mar 2025, 06:00 pm",
+        end: "21 Mar 2025, 12:00 am",
+        location: "Online",
+        description: "This event celebrates happiness as a shared social value. It focuses on mindfulness, emotional well-being, kindness, and simple actions that help individuals and communities become more compassionate.",
+        highlights: [
+          "Interactive sessions on mindfulness and well-being",
+          "Activities that promote positivity and happiness",
+          "Discussion on mental health awareness and self-care",
+          "Community engagement through kindness-driven actions"
+        ]
+      },
+      science: {
+        category: "Education",
+        title: "International Day of Women and Girls in Science 2025",
+        summary: "An education-focused event celebrating women in STEM and encouraging girls to pursue science.",
+        image: "https://inamigosfoundation.org.in/public/storage/events/1738134836.jpeg",
+        imageAlt: "International Day of Women and Girls in Science 2025",
+        start: "11 Feb 2025, 12:30 pm",
+        end: "12 Feb 2025, 12:00 am",
+        location: "Rohtak, Haryana",
+        description: "This event highlights the role of women in science, technology, engineering, and mathematics. It encourages girls to explore STEM careers and supports a future where women and girls can participate equally in innovation.",
+        highlights: [
+          "Celebration of women achievers in science and technology",
+          "Encouragement for girls to explore STEM careers",
+          "Awareness about inclusion and equal opportunity in education",
+          "Motivation to break barriers in science and innovation"
+        ]
+      }
+    };
+
+    function openJoinForm(event) {
+      event.preventDefault();
+      joinModal.classList.add("is-open");
+      joinModal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      document.getElementById("fullName").focus();
+    }
+
+    function closeJoinForm() {
+      joinModal.classList.remove("is-open");
+      joinModal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    function openEventDetails(event) {
+      const key = event.currentTarget.dataset.event;
+      const details = eventData[key];
+      if (!details) return;
+
+      document.getElementById("event-modal-category").textContent = details.category;
+      document.getElementById("event-modal-title").textContent = details.title;
+      document.getElementById("event-modal-summary").textContent = details.summary;
+      document.getElementById("event-modal-image").src = details.image;
+      document.getElementById("event-modal-image").alt = details.imageAlt;
+      document.getElementById("event-modal-start").textContent = details.start;
+      document.getElementById("event-modal-end").textContent = details.end;
+      document.getElementById("event-modal-location").textContent = details.location;
+      document.getElementById("event-modal-description").textContent = details.description;
+
+      const highlights = document.getElementById("event-modal-highlights");
+      highlights.innerHTML = "";
+      details.highlights.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        highlights.appendChild(li);
+      });
+
+      eventModal.classList.add("is-open");
+      eventModal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      eventCloseButtons[0].focus();
+    }
+
+    function closeEventDetails() {
+      eventModal.classList.remove("is-open");
+      eventModal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    openButtons.forEach((button) => {
+      button.addEventListener("click", openJoinForm);
+    });
+
+    closeButtons.forEach((button) => {
+      button.addEventListener("click", closeJoinForm);
+    });
+
+    eventButtons.forEach((button) => {
+      button.addEventListener("click", openEventDetails);
+    });
+
+    eventCloseButtons.forEach((button) => {
+      button.addEventListener("click", closeEventDetails);
+    });
+
+    function showCopyStatus(message) {
+      copyStatus.textContent = message;
+      copyStatus.classList.add("is-visible");
+
+      setTimeout(() => {
+        copyStatus.classList.remove("is-visible");
+      }, 1800);
+    }
+
+    async function copyText(value) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(value);
+        return;
+      }
+
+      const textarea = document.createElement("textarea");
+      textarea.value = value;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.left = "-9999px";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+    }
+
+    copyButtons.forEach((button) => {
+      button.addEventListener("click", async () => {
+        try {
+          await copyText(button.dataset.copy);
+          showCopyStatus(button.dataset.label);
+        } catch (error) {
+          showCopyStatus("Copy failed");
+        }
+      });
+    });
+
+    function collapseQuickContact() {
+      quickContact.classList.add("is-collapsed");
+    }
+
+    window.addEventListener("scroll", collapseQuickContact, { once: true, passive: true });
+    setTimeout(collapseQuickContact, 10000);
+
+    faqItems.forEach((item) => {
+      const question = item.querySelector(".faq-question");
+      const answer = item.querySelector(".faq-answer");
+      const icon = item.querySelector(".faq-icon");
+
+      if (item.classList.contains("is-open")) {
+        answer.style.maxHeight = `${answer.scrollHeight}px`;
+        icon.textContent = "-";
+      }
+
+      question.addEventListener("click", () => {
+        const isOpen = item.classList.contains("is-open");
+
+        faqItems.forEach((otherItem) => {
+          otherItem.classList.remove("is-open");
+          otherItem.querySelector(".faq-question").setAttribute("aria-expanded", "false");
+          otherItem.querySelector(".faq-answer").style.maxHeight = "0";
+          otherItem.querySelector(".faq-icon").textContent = "+";
+        });
+
+        if (!isOpen) {
+          item.classList.add("is-open");
+          question.setAttribute("aria-expanded", "true");
+          answer.style.maxHeight = `${answer.scrollHeight}px`;
+          icon.textContent = "-";
+        }
+      });
+    });
+
+    joinModal.addEventListener("click", (event) => {
+      if (event.target === joinModal) {
+        closeJoinForm();
+      }
+    });
+
+    eventModal.addEventListener("click", (event) => {
+      if (event.target === eventModal) {
+        closeEventDetails();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && joinModal.classList.contains("is-open")) {
+        closeJoinForm();
+      }
+      if (event.key === "Escape" && eventModal.classList.contains("is-open")) {
+        closeEventDetails();
+      }
+    });
+
+    joinForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const formData = new FormData(joinForm);
+      const subject = "Volunteer Request for InAmigos Foundation";
+      const body = [
+        "Hello InAmigos Foundation,",
+        "",
+        "I would like to offer my support as a volunteer.",
+        "",
+        `Full Name: ${formData.get("fullName")}`,
+        `Phone Number: ${formData.get("phone")}`,
+        `Email Address: ${formData.get("email")}`,
+        `City / Location: ${formData.get("city")}`,
+        `Area of Interest: ${formData.get("interest")}`,
+        `Availability: ${formData.get("availability")}`,
+        "",
+        "Message:",
+        formData.get("message"),
+        "",
+        "Thank you."
+      ].join("\n");
+
+      window.location.href = `mailto:inamigosfoundation@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      formStatus.classList.add("is-visible");
+      joinForm.reset();
+    });
+  </script>
+</body>
+</html>
